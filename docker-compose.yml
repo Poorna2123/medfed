@@ -1,0 +1,53 @@
+version: '3.9'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: medfed-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: medfed
+    networks:
+      - medfed-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medfed-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/medfed
+      - JWT_SECRET=${JWT_SECRET:-medfed-dev-secret}
+      - DATA_DIR=/app/data
+      - MODEL_DIR=/app/models
+    depends_on:
+      - mongodb
+    networks:
+      - medfed-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: medfed-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - medfed-net
+
+volumes:
+  mongo_data:
+
+networks:
+  medfed-net:
+    driver: bridge

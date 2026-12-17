@@ -1,0 +1,9 @@
+=== Testing X-Ray Training Components ===
+
+1. Loading X-Ray dataset...
+   Available: True
+   Info: {'available': True, 'path': '..\\data\\chest_xray', 'splits': {'train': {'NORMAL': 1341, 'PNEUMONIA': 3875}, 'val': {'NORMAL': 9, 'PNEUMONIA': 9}, 'test': {'NORMAL': 234, 'PNEUMONIA': 390}}, 'total_images': 5858}
+
+2. Testing fast dataset (64x64)...
+2026-10-03 13:01:58,407 | INFO     | app.datasets.xray_loader | XRay train: 5216 images
+2026-10-03 13:01:58,991 | INFO     | app.datasets.xray_loader | XRay val: 16 images

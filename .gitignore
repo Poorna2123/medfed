@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.env.local
+.env.production
+
+# Models (large files)
+models/*.pt
+models/*.pth
+models/*.bin
+
+# Data (do not commit actual datasets)
+data/diabetes/*.csv
+data/chest_xray/**/*.jpg
+data/chest_xray/**/*.jpeg
+data/chest_xray/**/*.png
+
+# Results
+results/*.json
+results/*.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
