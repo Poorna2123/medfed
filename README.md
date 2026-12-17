@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MedFed
 
 ## Privacy-Preserving Federated Learning for Secure Collaborative Healthcare AI
@@ -359,3 +360,7 @@ MedFed provides AI-generated predictions for educational and research purposes o
 These predictions are **not medical diagnoses** and should not be used for clinical decision-making.
 
 **For Educational and Research Purposes Only.**
+=======
+# medfed
+MedFed is a privacy-preserving healthcare AI system that enables multiple simulated hospitals to collaboratively train AI models without sharing raw patient data. It uses Federated Learning, Differential Privacy, Secure Aggregation and anomaly detection for diabetes prediction and chest X-ray classification, with dashboard for monitoring training.
+>>>>>>> 02e34ef8417611d367bb798006746b1db4524826
